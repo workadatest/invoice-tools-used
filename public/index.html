@@ -32,7 +32,7 @@
     }
     document.getElementById("total").textContent =
       formatCents(invoiceTotal(lines, { discountPercent: 10, taxPercent: 8.25 }));
-    fetch("./build.json").then(r => r.ok ? r.json() : null).then(b => {
+    fetch("./build.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(b => {
       if (b) document.getElementById("build").textContent = `Built ${b.builtAt} from ${b.commit.slice(0, 7)}`;
     });
   </script>
